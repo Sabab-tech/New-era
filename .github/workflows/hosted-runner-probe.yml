@@ -1,0 +1,23 @@
+name: Temporary Hosted Runner Probe
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/hosted-runner-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Confirm hosted runner allocation
+        run: |
+          set -euo pipefail
+          echo "HOSTED_RUNNER_ALLOCATION_OK"
+          date -u
+          node --version
+          npm --version
